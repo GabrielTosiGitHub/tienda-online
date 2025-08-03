@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Comprá ropa, electrónica y joyería en nuestra tienda online. Productos de calidad, envío rápido y atención personalizada." />
+  <meta name="keywords" content="e-commerce, tienda online, carrito, productos, ropa, electrónica, joyería" />
+  <meta name="author" content="Gabriel Tosi" />
+  <title>Mi Tienda Online - Ropa, Electrónica y Más</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Roboto&display=swap" rel="stylesheet" />
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+  <!-- Estilos propios -->
+  <link rel="stylesheet" href="/CSS/styles.css" />
+</head>
+<body>
+
+  <!-- Enlace para saltar al contenido (accesibilidad) -->
+  <a href="#inicio" class="visually-hidden-focusable">Saltar al contenido</a>
+
+  <header class="bg-dark text-white p-3">
+    <div class="container d-flex justify-content-between align-items-center">
+      <h1 class="h4">Mi Tienda Online</h1>
+      <nav>
+        <ul class="nav">
+          <li class="nav-item"><a href="#inicio" class="nav-link text-white">Inicio</a></li>
+          <li class="nav-item"><a href="#contacto" class="nav-link text-white">Contacto</a></li>
+          <li class="nav-item">
+            <a href="carrito.html" class="btn position-relative" aria-label="Ir al carrito">
+              <i class="bi bi-cart3 fs-4"></i>
+              <span id="cart-count" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+                0
+              </span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Inicio -->
+    <section id="inicio" class="py-5 text-center bg-light">
+      <div class="container">
+        <h2>Bienvenido a nuestra tienda</h2>
+        <p>Explorá nuestros productos y agregá tus favoritos al carrito.</p>
+      </div>
+    </section>
+
+    <!-- Productos -->
+    <section id="productos" class="py-5">
+      <div class="container">
+        <h2 class="mb-4 text-center">Nuestros Productos</h2>
+
+        <!-- Filtros por categoría -->
+        <div class="d-flex justify-content-center mb-4 gap-3">
+          <button class="btn btn-outline-primary filter-btn" data-category="all">Todos</button>
+          <button class="btn btn-outline-primary filter-btn" data-category="men's clothing">Hombre</button>
+          <button class="btn btn-outline-primary filter-btn" data-category="women's clothing">Mujer</button>
+          <button class="btn btn-outline-primary filter-btn" data-category="jewelery">Joyería</button>
+          <button class="btn btn-outline-primary filter-btn" data-category="electronics">Electrónica</button>
+        </div>
+
+        <!-- Contenedor dinámico de productos -->
+        <div id="productos-container" class="row g-4">
+          <!-- Aquí JS insertará las cards -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Reseñas -->
+    <section id="reseñas" class="py-5 bg-light">
+      <div class="container">
+        <h2 class="mb-4">Lo que dicen nuestros clientes</h2>
+        <div class="reseñas-grid row g-4" id="reseñas-container">
+          <div class="col-md-4">
+            <div class="card h-100 shadow-sm">
+              <div class="card-body">
+                <p class="card-text">“Muy buenos productos y atención excelente. El envío fue rápido y todo llegó perfecto.”</p>
+                <h6 class="card-subtitle mt-3 text-muted">— Ana M.</h6>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="card h-100 shadow-sm">
+              <div class="card-body">
+                <p class="card-text">“Compré por primera vez y quedé encantado. Todo como en la descripción.”</p>
+                <h6 class="card-subtitle mt-3 text-muted">— Carlos G.</h6>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="card h-100 shadow-sm">
+              <div class="card-body">
+                <p class="card-text">“¡Excelente servicio! Rápido, claro y los productos de buena calidad.”</p>
+                <h6 class="card-subtitle mt-3 text-muted">— Lucía R.</h6>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contacto -->
+    <section id="contacto" class="py-5">
+      <div class="container">
+        <h2 class="mb-4">Contacto</h2>
+        <form action="https://formspree.io/f/tu-codigo" method="POST" aria-label="Formulario de contacto">
+          <div class="mb-3">
+            <label for="nombre" class="form-label">Nombre</label>
+            <input type="text" name="nombre" id="nombre" class="form-control" required aria-required="true" />
+          </div>
+          <div class="mb-3">
+            <label for="email" class="form-label">Correo electrónico</label>
+            <input type="email" name="email" id="email" class="form-control" required aria-required="true" />
+          </div>
+          <div class="mb-3">
+            <label for="mensaje" class="form-label">Mensaje</label>
+            <textarea name="mensaje" id="mensaje" rows="4" class="form-control" required aria-required="true"></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary">Enviar</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-dark text-white text-center p-3">
+    <p>&copy; 2025 Mi Tienda Online. Todos los derechos reservados. |
+      <a href="#contacto" class="text-white text-decoration-none">Contacto</a>
+    </p>
+  </footer>
+
+  <!-- JS de Bootstrap y tu script -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
